@@ -55,10 +55,12 @@ class _LoginScreenState extends State<LoginScreen> {
         passwordController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.getText(
-            'please_fill_all_fields',
-            localeProvider.currentLanguage,
-          )),
+          content: Text(
+            AppLocalizations.getText(
+              'please_fill_all_fields',
+              localeProvider.currentLanguage,
+            ),
+          ),
         ),
       );
       return;
@@ -69,12 +71,18 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     final lang = localeProvider.currentLanguage;
-    final farmerLabel =
-        AppLocalizations.getText('farmer', localeProvider.currentLanguage);
-    final workerLabel =
-        AppLocalizations.getText('worker', localeProvider.currentLanguage);
+    final farmerLabel = AppLocalizations.getText(
+      'farmer',
+      localeProvider.currentLanguage,
+    );
+    final workerLabel = AppLocalizations.getText(
+      'worker',
+      localeProvider.currentLanguage,
+    );
     final equipmentOwnerLabel = AppLocalizations.getText(
-        'equipment_owner', localeProvider.currentLanguage);
+      'equipment_owner',
+      localeProvider.currentLanguage,
+    );
 
     String userRole = 'farmer';
     if (selectedRole == workerLabel) {
@@ -97,17 +105,22 @@ class _LoginScreenState extends State<LoginScreen> {
     Widget nextScreen;
 
     if (selectedRole == farmerLabel) {
-      nextScreen = FarmerDashboard(key: ValueKey(localeProvider.currentLanguage));
+      nextScreen = FarmerDashboard(
+        key: ValueKey(localeProvider.currentLanguage),
+      );
     } else if (selectedRole == workerLabel) {
-      nextScreen = WorkerDashboard(key: ValueKey(localeProvider.currentLanguage));
+      nextScreen = WorkerDashboard(
+        key: ValueKey(localeProvider.currentLanguage),
+      );
     } else {
       nextScreen = EquipmentOwnerDashboard(
-          key: ValueKey(localeProvider.currentLanguage));
+        key: ValueKey(localeProvider.currentLanguage),
+      );
     }
 
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => nextScreen),
-    );
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (context) => nextScreen));
   }
 
   @override
@@ -115,12 +128,18 @@ class _LoginScreenState extends State<LoginScreen> {
     final lang = localeProvider.currentLanguage;
     final farmerLabel = AppLocalizations.getText('farmer', lang);
     final workerLabel = AppLocalizations.getText('worker', lang);
-    final equipmentOwnerLabel =
-        AppLocalizations.getText('equipment_owner', lang);
+    final equipmentOwnerLabel = AppLocalizations.getText(
+      'equipment_owner',
+      lang,
+    );
 
     // Ensure selectedRole is always valid for current language
-    if (selectedRole == null || 
-        ![farmerLabel, workerLabel, equipmentOwnerLabel].contains(selectedRole)) {
+    if (selectedRole == null ||
+        ![
+          farmerLabel,
+          workerLabel,
+          equipmentOwnerLabel,
+        ].contains(selectedRole)) {
       selectedRole = farmerLabel;
     }
 
@@ -212,16 +231,16 @@ class _LoginScreenState extends State<LoginScreen> {
               Text(
                 AppLocalizations.getText('app_title', lang),
                 style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                      color: AppTheme.primaryGreen,
-                      letterSpacing: 0.5,
-                    ),
+                  color: AppTheme.primaryGreen,
+                  letterSpacing: 0.5,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 AppLocalizations.getText('tagline', lang),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppTheme.textLight,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppTheme.textLight),
               ),
               const SizedBox(height: 40),
 
@@ -242,8 +261,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   isExpanded: true,
                   underline: const SizedBox(),
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  items: [farmerLabel, workerLabel, equipmentOwnerLabel]
-                      .map((String role) {
+                  items: [farmerLabel, workerLabel, equipmentOwnerLabel].map((
+                    String role,
+                  ) {
                     return DropdownMenuItem<String>(
                       value: role,
                       child: Padding(
@@ -254,8 +274,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               role == farmerLabel
                                   ? Icons.eco
                                   : role == workerLabel
-                                      ? Icons.person_outline
-                                      : Icons.construction,
+                                  ? Icons.person_outline
+                                  : Icons.construction,
                               color: AppTheme.primaryGreen,
                             ),
                             const SizedBox(width: 12),
@@ -282,8 +302,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: nameController,
                 decoration: InputDecoration(
                   hintText: AppLocalizations.getText('full_name', lang),
-                  prefixIcon: const Icon(Icons.person,
-                      color: AppTheme.primaryGreen),
+                  prefixIcon: const Icon(
+                    Icons.person,
+                    color: AppTheme.primaryGreen,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -294,8 +316,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
                   hintText: AppLocalizations.getText('phone_number', lang),
-                  prefixIcon: const Icon(Icons.phone,
-                      color: AppTheme.primaryGreen),
+                  prefixIcon: const Icon(
+                    Icons.phone,
+                    color: AppTheme.primaryGreen,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -306,8 +330,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 obscureText: obscurePassword,
                 decoration: InputDecoration(
                   hintText: AppLocalizations.getText('password', lang),
-                  prefixIcon: const Icon(Icons.lock,
-                      color: AppTheme.primaryGreen),
+                  prefixIcon: const Icon(
+                    Icons.lock,
+                    color: AppTheme.primaryGreen,
+                  ),
                   suffixIcon: IconButton(
                     icon: Icon(
                       obscurePassword ? Icons.visibility : Icons.visibility_off,
@@ -348,8 +374,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   TextButton(
                     onPressed: () {},
-                    child:
-                        Text(AppLocalizations.getText('sign_up', lang)),
+                    child: Text(AppLocalizations.getText('sign_up', lang)),
                   ),
                 ],
               ),

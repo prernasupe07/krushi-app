@@ -49,4 +49,3 @@ class _KrushiConnectAppState extends State<KrushiConnectApp> {
     );
   }
 }
-

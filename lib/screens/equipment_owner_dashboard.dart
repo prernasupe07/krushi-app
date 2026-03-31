@@ -9,7 +9,8 @@ class EquipmentOwnerDashboard extends StatefulWidget {
   const EquipmentOwnerDashboard({super.key});
 
   @override
-  State<EquipmentOwnerDashboard> createState() => _EquipmentOwnerDashboardState();
+  State<EquipmentOwnerDashboard> createState() =>
+      _EquipmentOwnerDashboardState();
 }
 
 class _EquipmentOwnerDashboardState extends State<EquipmentOwnerDashboard>
@@ -204,8 +205,10 @@ class _EquipmentOwnerDashboardState extends State<EquipmentOwnerDashboard>
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(
                     hintText: 'Price per Day (₹)',
-                    prefixIcon:
-                        Icon(Icons.currency_rupee, color: AppTheme.primaryGreen),
+                    prefixIcon: Icon(
+                      Icons.currency_rupee,
+                      color: AppTheme.primaryGreen,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -215,8 +218,10 @@ class _EquipmentOwnerDashboardState extends State<EquipmentOwnerDashboard>
                   controller: locationController,
                   decoration: const InputDecoration(
                     hintText: 'Location',
-                    prefixIcon:
-                        Icon(Icons.location_on, color: AppTheme.primaryGreen),
+                    prefixIcon: Icon(
+                      Icons.location_on,
+                      color: AppTheme.primaryGreen,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -262,8 +267,7 @@ class _EquipmentOwnerDashboardState extends State<EquipmentOwnerDashboard>
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
                 const SizedBox(height: 16),
-                if (AppState()
-                    .equipment
+                if (AppState().equipment
                     .where((eq) => eq.ownerId == AppState().currentUser!.id)
                     .isEmpty)
                   Container(
@@ -276,8 +280,7 @@ class _EquipmentOwnerDashboardState extends State<EquipmentOwnerDashboard>
                     ),
                   )
                 else
-                  ...AppState()
-                      .equipment
+                  ...AppState().equipment
                       .where((eq) => eq.ownerId == AppState().currentUser!.id)
                       .map((eq) => OwnerEquipmentCard(equipment: eq))
                       .toList(),
@@ -289,44 +292,10 @@ class _EquipmentOwnerDashboardState extends State<EquipmentOwnerDashboard>
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
                 const SizedBox(height: 16),
-                if (AppState()
-                    .rentalRequests
-                    .where((req) =>
-                        AppState()
-                            .equipment
-                            .firstWhere(
-                              (eq) => eq.id == req.equipmentId,
-                              orElse: () => Equipment(
-                                id: '',
-                                name: '',
-                                pricePerDay: 0,
-                                type: '',
-                                ownerId: '',
-                                ownerName: '',
-                                location: '',
-                                isAvailable: false,
-                                description: '',
-                                imageUrl: '',
-                              ),
-                            )
-                            .ownerId ==
-                            AppState().currentUser!.id)
-                    .isEmpty)
-                  Container(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
-                    child: Center(
-                      child: Text(
-                        'No rental requests',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ),
-                  )
-                else
-                  ...AppState()
-                      .rentalRequests
-                      .where((req) =>
-                          AppState()
-                              .equipment
+                if (AppState().rentalRequests
+                    .where(
+                      (req) =>
+                          AppState().equipment
                               .firstWhere(
                                 (eq) => eq.id == req.equipmentId,
                                 orElse: () => Equipment(
@@ -343,12 +312,48 @@ class _EquipmentOwnerDashboardState extends State<EquipmentOwnerDashboard>
                                 ),
                               )
                               .ownerId ==
-                              AppState().currentUser!.id)
-                      .map((request) => RentalRequestCard(
-                            request: request,
-                            onAccept: () => _acceptRequest(request),
-                            onReject: () => _rejectRequest(request),
-                          ))
+                          AppState().currentUser!.id,
+                    )
+                    .isEmpty)
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Center(
+                      child: Text(
+                        'No rental requests',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                  )
+                else
+                  ...AppState().rentalRequests
+                      .where(
+                        (req) =>
+                            AppState().equipment
+                                .firstWhere(
+                                  (eq) => eq.id == req.equipmentId,
+                                  orElse: () => Equipment(
+                                    id: '',
+                                    name: '',
+                                    pricePerDay: 0,
+                                    type: '',
+                                    ownerId: '',
+                                    ownerName: '',
+                                    location: '',
+                                    isAvailable: false,
+                                    description: '',
+                                    imageUrl: '',
+                                  ),
+                                )
+                                .ownerId ==
+                            AppState().currentUser!.id,
+                      )
+                      .map(
+                        (request) => RentalRequestCard(
+                          request: request,
+                          onAccept: () => _acceptRequest(request),
+                          onReject: () => _rejectRequest(request),
+                        ),
+                      )
                       .toList(),
                 const SizedBox(height: 16),
               ],
@@ -377,9 +382,7 @@ class OwnerEquipmentCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -396,7 +399,10 @@ class OwnerEquipmentCard extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: equipment.isAvailable
                         ? AppTheme.successGreen.withOpacity(0.2)
@@ -422,9 +428,9 @@ class OwnerEquipmentCard extends StatelessWidget {
                 equipment.type[0],
                 equipment.type[0].toUpperCase(),
               ),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppTheme.textLight,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppTheme.textLight),
             ),
             const SizedBox(height: 12),
             Row(
@@ -436,16 +442,16 @@ class OwnerEquipmentCard extends StatelessWidget {
                     Text(
                       'Price',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppTheme.textLight,
-                          ),
+                        color: AppTheme.textLight,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       '₹${equipment.pricePerDay}/day',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: AppTheme.successGreen,
-                            fontWeight: FontWeight.w600,
-                          ),
+                        color: AppTheme.successGreen,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),
@@ -455,8 +461,8 @@ class OwnerEquipmentCard extends StatelessWidget {
                     Text(
                       'Location',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppTheme.textLight,
-                          ),
+                        color: AppTheme.textLight,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -498,27 +504,25 @@ class RentalRequestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final equipment = AppState().equipment.firstWhere(
-          (eq) => eq.id == request.equipmentId,
-          orElse: () => Equipment(
-            id: '',
-            name: 'Unknown Equipment',
-            pricePerDay: 0,
-            type: '',
-            ownerId: '',
-            ownerName: '',
-            location: '',
-            isAvailable: false,
-            description: '',
-            imageUrl: '',
-          ),
-        );
+      (eq) => eq.id == request.equipmentId,
+      orElse: () => Equipment(
+        id: '',
+        name: 'Unknown Equipment',
+        pricePerDay: 0,
+        type: '',
+        ownerId: '',
+        ownerName: '',
+        location: '',
+        isAvailable: false,
+        description: '',
+        imageUrl: '',
+      ),
+    );
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -540,20 +544,23 @@ class RentalRequestCard extends StatelessWidget {
                       Text(
                         'by ${request.renterName}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppTheme.textLight,
-                            ),
+                          color: AppTheme.textLight,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: request.status == 'pending'
                         ? Colors.amber.withOpacity(0.2)
                         : request.status == 'approved'
-                            ? AppTheme.successGreen.withOpacity(0.2)
-                            : Colors.red.withOpacity(0.2),
+                        ? AppTheme.successGreen.withOpacity(0.2)
+                        : Colors.red.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -565,8 +572,8 @@ class RentalRequestCard extends StatelessWidget {
                       color: request.status == 'pending'
                           ? Colors.amber[700]
                           : request.status == 'approved'
-                              ? AppTheme.successGreen
-                              : Colors.red,
+                          ? AppTheme.successGreen
+                          : Colors.red,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -588,9 +595,9 @@ class RentalRequestCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'Dates: ${request.startDate.day}/${request.startDate.month} - ${request.endDate.day}/${request.endDate.month}',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppTheme.textLight,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppTheme.textLight),
             ),
             const SizedBox(height: 16),
             if (request.status == 'pending')

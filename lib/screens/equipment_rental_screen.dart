@@ -13,19 +13,13 @@ class EquipmentRentalScreen extends StatefulWidget {
 
 class _EquipmentRentalScreenState extends State<EquipmentRentalScreen> {
   String selectedFilter = 'All';
-  final List<String> equipmentTypes = [
-    'All',
-    'Tractor',
-    'Thresher',
-    'Plow',
-  ];
+  final List<String> equipmentTypes = ['All', 'Tractor', 'Thresher', 'Plow'];
 
   List<Equipment> getFilteredEquipment() {
     if (selectedFilter == 'All') {
       return AppState().equipment;
     }
-    return AppState()
-        .equipment
+    return AppState().equipment
         .where((eq) => eq.type == selectedFilter.toLowerCase())
         .toList();
   }
@@ -67,10 +61,7 @@ class _EquipmentRentalScreenState extends State<EquipmentRentalScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Equipment Rental'),
-        elevation: 2,
-      ),
+      appBar: AppBar(title: const Text('Equipment Rental'), elevation: 2),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,8 +76,8 @@ class _EquipmentRentalScreenState extends State<EquipmentRentalScreen> {
                   Text(
                     'Available Equipment',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: AppTheme.primaryGreen,
-                        ),
+                      color: AppTheme.primaryGreen,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -166,12 +157,13 @@ class _EquipmentRentalScreenState extends State<EquipmentRentalScreen> {
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        childAspectRatio: 0.8,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                      ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            childAspectRatio: 0.8,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                          ),
                       itemCount: getFilteredEquipment().length,
                       itemBuilder: (context, index) {
                         final equipment = getFilteredEquipment()[index];
@@ -206,9 +198,7 @@ class EquipmentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -226,8 +216,8 @@ class EquipmentCard extends StatelessWidget {
               equipment.type == 'tractor'
                   ? Icons.agriculture
                   : equipment.type == 'thresher'
-                      ? Icons.settings
-                      : Icons.construction,
+                  ? Icons.settings
+                  : Icons.construction,
               size: 48,
               color: AppTheme.primaryGreen,
             ),
@@ -252,17 +242,17 @@ class EquipmentCard extends StatelessWidget {
                       equipment.type[0],
                       equipment.type[0].toUpperCase(),
                     ),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppTheme.textLight,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: AppTheme.textLight),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     '₹${equipment.pricePerDay}/day',
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: AppTheme.successGreen,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      color: AppTheme.successGreen,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Container(
@@ -343,10 +333,7 @@ class _RentalRequestDialogState extends State<RentalRequestDialog> {
     endDate = DateTime.now().add(const Duration(days: 7));
   }
 
-  Future<void> _selectDate(
-    BuildContext context,
-    bool isStartDate,
-  ) async {
+  Future<void> _selectDate(BuildContext context, bool isStartDate) async {
     final picked = await showDatePicker(
       context: context,
       initialDate: isStartDate ? startDate : endDate,
@@ -367,9 +354,7 @@ class _RentalRequestDialogState extends State<RentalRequestDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -384,20 +369,20 @@ class _RentalRequestDialogState extends State<RentalRequestDialog> {
             Text(
               'Price: ₹${widget.equipment.pricePerDay} per day',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTheme.successGreen,
-                    fontWeight: FontWeight.w600,
-                  ),
+                color: AppTheme.successGreen,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 24),
-            Text(
-              'Start Date',
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
+            Text('Start Date', style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 8),
             GestureDetector(
               onTap: () => _selectDate(context, true),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   border: Border.all(color: AppTheme.borderColor),
                   borderRadius: BorderRadius.circular(8),
@@ -415,15 +400,15 @@ class _RentalRequestDialogState extends State<RentalRequestDialog> {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              'End Date',
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
+            Text('End Date', style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 8),
             GestureDetector(
               onTap: () => _selectDate(context, false),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   border: Border.all(color: AppTheme.borderColor),
                   borderRadius: BorderRadius.circular(8),

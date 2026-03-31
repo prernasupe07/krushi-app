@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 class AppTheme {
   // Colors - AGRILOVE inspired theme
-  static const Color primaryGreen = Color(0xFF1B5E20);      // Deep green
-  static const Color darkGreen = Color(0xFF0D3817);         // Darker green
-  static const Color lightGreen = Color(0xFF4CAF50);        // Lighter green
-  static const Color accentYellow = Color(0xFFFFC107);      // Bright yellow
-  static const Color lightYellow = Color(0xFFFFD54F);       // Light yellow
+  static const Color primaryGreen = Color(0xFF1B5E20); // Deep green
+  static const Color darkGreen = Color(0xFF0D3817); // Darker green
+  static const Color lightGreen = Color(0xFF4CAF50); // Lighter green
+  static const Color accentYellow = Color(0xFFFFC107); // Bright yellow
+  static const Color lightYellow = Color(0xFFFFD54F); // Light yellow
   static const Color backgroundColor = Color(0xFFFAFAF7);
   static const Color cardBackground = Color(0xFFFFFFFF);
-  static const Color textDark = Color(0xFF1B5E20);          // Deep green text
-  static const Color textLight = Color(0xFF558B2F);         // Medium green
+  static const Color textDark = Color(0xFF1B5E20); // Deep green text
+  static const Color textLight = Color(0xFF558B2F); // Medium green
   static const Color borderColor = Color(0xFFCCE5FF);
   static const Color successGreen = Color(0xFF27AE60);
   static const Color warningOrange = Color(0xFFE67E22);
@@ -85,7 +85,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: const BorderSide(color: borderColor),
@@ -110,10 +113,7 @@ class AppTheme {
             borderRadius: BorderRadius.circular(14),
           ),
           elevation: 4,
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -124,18 +124,13 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       cardTheme: CardThemeData(
         color: cardBackground,
         elevation: 3,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
     );
   }

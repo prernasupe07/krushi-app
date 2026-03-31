@@ -1,6 +1,6 @@
 class AppLocalizations {
   static const String defaultLanguage = 'en';
-  
+
   // All available languages
   static const List<String> supportedLanguages = ['en', 'hi', 'mr'];
   static const Map<String, String> languageNames = {
@@ -312,7 +312,7 @@ class AppLocalizations {
   // Get translation based on language code
   static String getText(String key, String languageCode) {
     final Map<String, String> translations;
-    
+
     switch (languageCode) {
       case 'hi':
         translations = hi;

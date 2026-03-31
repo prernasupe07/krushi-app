@@ -6,13 +6,11 @@ import '../theme/app_theme.dart';
 class LanguageSelectionScreen extends StatefulWidget {
   final VoidCallback onLanguageChanged;
 
-  const LanguageSelectionScreen({
-    super.key,
-    required this.onLanguageChanged,
-  });
+  const LanguageSelectionScreen({super.key, required this.onLanguageChanged});
 
   @override
-  State<LanguageSelectionScreen> createState() => _LanguageSelectionScreenState();
+  State<LanguageSelectionScreen> createState() =>
+      _LanguageSelectionScreenState();
 }
 
 class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
@@ -70,9 +68,9 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
             const SizedBox(height: 24),
             Text(
               'Select Your Preferred Language',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: AppTheme.primaryGreen,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(color: AppTheme.primaryGreen),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
@@ -142,9 +140,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                             children: [
                               Text(
                                 AppLocalizations.languageNames[langCode] ?? '',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium
+                                style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(
                                       color: AppTheme.primaryGreen,
                                       fontWeight: FontWeight.w600,
@@ -153,12 +149,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                               const SizedBox(height: 4),
                               Text(
                                 _getLanguageExample(langCode),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                      color: AppTheme.textLight,
-                                    ),
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: AppTheme.textLight),
                               ),
                             ],
                           ),

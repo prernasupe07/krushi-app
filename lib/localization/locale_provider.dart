@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class LocaleProvider extends ChangeNotifier {
   static final LocaleProvider _instance = LocaleProvider._internal();
-  
+
   String _currentLanguage = 'en';
   SharedPreferences? _prefs;
 

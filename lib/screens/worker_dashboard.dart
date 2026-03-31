@@ -17,7 +17,13 @@ class _WorkerDashboardState extends State<WorkerDashboard>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   String selectedFilter = 'All';
-  final List<String> filters = ['All', 'Plowing', 'Sowing', 'Harvesting', 'Maintenance'];
+  final List<String> filters = [
+    'All',
+    'Plowing',
+    'Sowing',
+    'Harvesting',
+    'Maintenance',
+  ];
 
   @override
   void initState() {
@@ -35,7 +41,9 @@ class _WorkerDashboardState extends State<WorkerDashboard>
     if (selectedFilter == 'All') {
       return AppState().jobs;
     }
-    return AppState().jobs.where((job) => job.jobType == selectedFilter.toLowerCase()).toList();
+    return AppState().jobs
+        .where((job) => job.jobType == selectedFilter.toLowerCase())
+        .toList();
   }
 
   void _applyForJob(Job job) {
@@ -63,10 +71,8 @@ class _WorkerDashboardState extends State<WorkerDashboard>
 
   bool hasApplied(String jobId) {
     return AppState().jobApplications.any(
-          (app) =>
-              app.jobId == jobId &&
-              app.workerId == AppState().currentUser!.id,
-        );
+      (app) => app.jobId == jobId && app.workerId == AppState().currentUser!.id,
+    );
   }
 
   @override
@@ -104,9 +110,8 @@ class _WorkerDashboardState extends State<WorkerDashboard>
                     children: [
                       Text(
                         'Welcome, ${AppState().currentUser!.name}',
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              color: AppTheme.primaryGreen,
-                            ),
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(color: AppTheme.primaryGreen),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -184,11 +189,13 @@ class _WorkerDashboardState extends State<WorkerDashboard>
                         )
                       else
                         ...getFilteredJobs()
-                            .map((job) => AvailableJobCard(
-                                  job: job,
-                                  isApplied: hasApplied(job.id),
-                                  onApply: () => _applyForJob(job),
-                                ))
+                            .map(
+                              (job) => AvailableJobCard(
+                                job: job,
+                                isApplied: hasApplied(job.id),
+                                onApply: () => _applyForJob(job),
+                              ),
+                            )
                             .toList(),
                     ],
                   ),
@@ -300,9 +307,8 @@ class _AvailableJobCardState extends State<AvailableJobCard>
                             const SizedBox(height: 4),
                             Text(
                               'by ${widget.job.farmerName}',
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: AppTheme.textLight,
-                              ),
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(color: AppTheme.textLight),
                             ),
                           ],
                         ),
@@ -340,9 +346,9 @@ class _AvailableJobCardState extends State<AvailableJobCard>
                       Text(
                         '₹${widget.job.wage} per day',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppTheme.successGreen,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          color: AppTheme.successGreen,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),

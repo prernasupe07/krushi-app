@@ -122,7 +122,10 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                   );
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppTheme.accentYellow,
                     borderRadius: BorderRadius.circular(6),
@@ -184,8 +187,9 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                       },
                       selectedColor: AppTheme.primaryGreen,
                       labelStyle: TextStyle(
-                        color:
-                            selectedJobType == type ? Colors.white : AppTheme.textDark,
+                        color: selectedJobType == type
+                            ? Colors.white
+                            : AppTheme.textDark,
                       ),
                     );
                   }).toList(),
@@ -197,7 +201,10 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                   controller: jobTitleController,
                   decoration: InputDecoration(
                     hintText: AppLocalizations.getText('job_title', lang),
-                    prefixIcon: const Icon(Icons.title, color: AppTheme.primaryGreen),
+                    prefixIcon: const Icon(
+                      Icons.title,
+                      color: AppTheme.primaryGreen,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -207,7 +214,10 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                   controller: locationController,
                   decoration: InputDecoration(
                     hintText: AppLocalizations.getText('location', lang),
-                    prefixIcon: const Icon(Icons.location_on, color: AppTheme.primaryGreen),
+                    prefixIcon: const Icon(
+                      Icons.location_on,
+                      color: AppTheme.primaryGreen,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -218,7 +228,10 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     hintText: AppLocalizations.getText('wage', lang),
-                    prefixIcon: const Icon(Icons.currency_rupee, color: AppTheme.primaryGreen),
+                    prefixIcon: const Icon(
+                      Icons.currency_rupee,
+                      color: AppTheme.primaryGreen,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -259,9 +272,11 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                         });
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(isVoiceMode
-                                ? 'Voice input active'
-                                : 'Voice input deactivated'),
+                            content: Text(
+                              isVoiceMode
+                                  ? 'Voice input active'
+                                  : 'Voice input deactivated',
+                            ),
                             duration: const Duration(seconds: 2),
                           ),
                         );
@@ -279,7 +294,9 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                             ),
                             const SizedBox(width: 12),
                             Text(
-                              isVoiceMode ? 'Voice Input Active' : 'Use Voice Input',
+                              isVoiceMode
+                                  ? 'Voice Input Active'
+                                  : 'Use Voice Input',
                               style: TextStyle(
                                 color: AppTheme.primaryGreen,
                                 fontSize: 16,
@@ -324,8 +341,7 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
                 const SizedBox(height: 16),
-                if (AppState()
-                    .jobs
+                if (AppState().jobs
                     .where((job) => job.farmerId == AppState().currentUser!.id)
                     .isEmpty)
                   Container(
@@ -348,9 +364,10 @@ class _FarmerDashboardState extends State<FarmerDashboard>
                     ),
                   )
                 else
-                  ...AppState()
-                      .jobs
-                      .where((job) => job.farmerId == AppState().currentUser!.id)
+                  ...AppState().jobs
+                      .where(
+                        (job) => job.farmerId == AppState().currentUser!.id,
+                      )
                       .map((job) => JobCard(job: job))
                       .toList(),
               ],
@@ -383,9 +400,7 @@ class JobCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -402,13 +417,19 @@ class JobCard extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: AppTheme.lightGreen.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    job.jobType.replaceFirst(job.jobType[0], job.jobType[0].toUpperCase()),
+                    job.jobType.replaceFirst(
+                      job.jobType[0],
+                      job.jobType[0].toUpperCase(),
+                    ),
                     style: const TextStyle(
                       color: AppTheme.primaryGreen,
                       fontSize: 12,
@@ -432,14 +453,18 @@ class JobCard extends StatelessWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                Icon(Icons.currency_rupee, size: 18, color: AppTheme.successGreen),
+                Icon(
+                  Icons.currency_rupee,
+                  size: 18,
+                  color: AppTheme.successGreen,
+                ),
                 const SizedBox(width: 4),
                 Text(
                   '${job.wage} per day',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppTheme.successGreen,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    color: AppTheme.successGreen,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
@@ -456,15 +481,19 @@ class JobCard extends StatelessWidget {
               children: [
                 Text(
                   'Posted ${_timeAgo(job.postedDate)}',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppTheme.textLight,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: AppTheme.textLight),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
-                    color:
-                        job.isActive ? AppTheme.successGreen : AppTheme.warningOrange,
+                    color: job.isActive
+                        ? AppTheme.successGreen
+                        : AppTheme.warningOrange,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
